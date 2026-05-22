@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Referências — Pacing na Maratona Olímpica de Paris 2024</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #F5F5F7;
+      --surface:     #FFFFFF;
+      --border:      #E3E3E8;
+      --text-primary:#1A1A1E;
+      --text-secondary:#6E6E78;
+      --text-tertiary:#ADADB8;
+      --accent:      #0066FF;
+      --accent-dim:  #E8F0FF;
+      --accent-mid:  #4D94FF;
+      --gold:        #C8A84B;
+      --red:         #E8003D;
+      --radius:      16px;
+      --radius-sm:   10px;
+      --shadow:      0 2px 20px rgba(0,0,0,0.06);
+      --shadow-hover:0 8px 40px rgba(0,102,255,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 64px 0 48px;
+      position: relative;
+    }
+
+    .header-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .eyebrow-line {
+      width: 32px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .eyebrow-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .header-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(36px, 7vw, 64px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .header-title span {
+      color: var(--accent);
+    }
+
+    .header-subtitle {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(18px, 3.5vw, 26px);
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      animation: fadeUp 0.6s 0.15s ease both;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .meta-chip i {
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    /* ── Divider ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s 0.25s ease both;
+    }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .ref-count {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-tertiary);
+    }
+
+    /* ── Reference Cards ── */
+    .refs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 0 20px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+      animation: fadeUp 0.5s ease both;
+      cursor: default;
+    }
+
+    .ref-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(0,102,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* staggered animation */
+    .ref-card:nth-child(1) { animation-delay: 0.30s; }
+    .ref-card:nth-child(2) { animation-delay: 0.37s; }
+    .ref-card:nth-child(3) { animation-delay: 0.44s; }
+    .ref-card:nth-child(4) { animation-delay: 0.51s; }
+    .ref-card:nth-child(5) { animation-delay: 0.58s; }
+    .ref-card:nth-child(6) { animation-delay: 0.65s; }
+
+    .ref-number {
+      display: flex;
+      align-items: flex-start;
+      padding-top: 2px;
+    }
+
+    .ref-number span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent-mid);
+      line-height: 1;
+      opacity: 0.35;
+      letter-spacing: -0.02em;
+    }
+
+    .ref-body {}
+
+    .ref-authors {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .ref-title {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .ref-journal {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ref-journal-name {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .ref-journal-detail {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-weight: 400;
+    }
+
+    .ref-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 100px;
+      margin-left: 4px;
+    }
+
+    .badge-journal {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .badge-official {
+      background: #FFF8E8;
+      color: var(--gold);
+    }
+
+    .badge-review {
+      background: #FFF0F4;
+      color: var(--red);
+    }
+
+    .ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .ref-link:hover { border-color: var(--accent); }
+    .ref-link i { font-size: 10px; }
+
+    /* ── Stats Bar ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+      animation: fadeUp 0.6s 0.28s ease both;
+    }
+
+    .stat-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      animation: fadeUp 0.6s 0.8s ease both;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+    }
+
+    .footer-sub {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-weight: 400;
+    }
+
+    .footer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text-primary);
+      color: #fff;
+      border-radius: 100px;
+      padding: 10px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .footer-badge i { font-size: 11px; opacity: 0.7; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .wrapper { padding: 0 16px 60px; }
+      header { padding: 44px 0 36px; }
+      .ref-card { padding: 20px 20px; grid-template-columns: 32px 1fr; gap: 0 12px; }
+      .stats-bar { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat-item { padding: 14px 10px; }
+      .stat-number { font-size: 26px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- Header -->
+    <header>
+      <div class="header-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Trabalho de Conclusão de Curso &mdash; Educação Física</span>
+      </div>
+
+      <h1 class="header-title">
+        Análise de <span>Pacing</span><br>na Maratona Olímpica<br>de Paris <span>2024</span>
+      </h1>
+      <p class="header-subtitle">Referências Bibliográficas</p>
+
+      <div class="header-meta">
+        <div class="meta-chip">
+          <i class="fa-solid fa-user"></i>
+          Pedro Moreira Nascimento
+        </div>
+        <div class="meta-chip">
+          <i class="fa-solid fa-person-running"></i>
+          Fisiologia do Exercício
+        </div>
+        <div class="meta-chip">
+          <i class="fa-solid fa-flag"></i>
+          Paris 2024
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Referências</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">43</div>
+        <div class="stat-label">Anos de Abrangência</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Periódicos</div>
+      </div>
+    </div>
+
+    <!-- Section label -->
+    <div class="section-divider">
+      <span class="section-label">Acervo</span>
+      <div class="divider-line"></div>
+      <span class="ref-count">01 &mdash; 06</span>
+    </div>
+
+    <!-- References -->
+    <div class="refs-list">
+
+      <!-- 01 -->
+      <article class="ref-card">
+        <div class="ref-number"><span>01</span></div>
+        <div class="ref-body">
+          <div class="ref-authors">Conley, D. L.; Krahenbuhl, G. S.; Burkett, L. N.</div>
+          <div class="ref-title">Training techniques for runners</div>
+          <div class="ref-journal">
+            <span class="ref-journal-name">Journal of Sports Medicine and Physical Fitness</span>
+            <span class="ref-journal-detail">v. 21, n. 2, p. 137&ndash;145</span>
+            <span class="ref-badge badge-journal"><i class="fa-solid fa-circle-dot"></i> 1981</span>
+          </div>
+          <a class="ref-link" href="https://www.semanticscholar.org/paper/Training-for-Aerobic-Capacity-and-Running-Economy.-Conley-Krahenbuhl/f2371209b0694e12fb8e64517726fb056e0fc73b" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Semantic Scholar
+          </a>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="ref-card">
+        <div class="ref-number"><span>02</span></div>
+        <div class="ref-body">
+          <div class="ref-authors">Oliveira, J. V. S. et al.</div>
+          <div class="ref-title">Estratégias de pacing na Maratona de Berlim de 2004 a 2019</div>
+          <div class="ref-journal">
+            <span class="ref-journal-name">Motricidade</span>
+            <span class="ref-journal-detail">v. 18, n. 3, p. 45&ndash;54</span>
+            <span class="ref-badge badge-journal"><i class="fa-solid fa-circle-dot"></i> 2022</span>
+          </div>
+          <a class="ref-link" href="https://revistas.rcaap.pt/motricidade/article/view/27134" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            revistas.rcaap.pt
+          </a>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="ref-card">
+        <div class="ref-number"><span>03</span></div>
+        <div class="ref-body">
+          <div class="ref-authors">Autor não especificado</div>
+          <div class="ref-title">Pacing strategies in marathons: A systematic review</div>
+          <div class="ref-journal">
+            <span class="ref-journal-name">Journal of Sports Sciences</span>
+            <span class="ref-badge badge-review"><i class="fa-solid fa-magnifying-glass"></i> Revisão 2024</span>
+          </div>
+          <a class="ref-link" href="https://www.sciencedirect.com/science/article/pii/S2405844024127910" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            ScienceDirect
+          </a>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="ref-card">
+        <div class="ref-number"><span>04</span></div>
+        <div class="ref-body">
+          <div class="ref-authors">Autor não especificado</div>
+          <div class="ref-title">A description of variability of pacing in marathon distance running</div>
+          <div class="ref-journal">
+            <span class="ref-journal-name">Journal of Strength and Conditioning Research</span>
+            <span class="ref-journal-detail">v. 30, n. 12, p. 3326&ndash;3333</span>
+            <span class="ref-badge badge-journal"><i class="fa-solid fa-circle-dot"></i> 2016</span>
+          </div>
+          <a class="ref-link" href="https://www.researchgate.net/publication/284891178_A_Description_of_Variability_of_Pacing_in_Marathon_Distance_Running" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            ResearchGate
+          </a>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="ref-card">
+        <div class="ref-number"><span>05</span></div>
+        <div class="ref-body">
+          <div class="ref-authors">Tucker, R.; Noakes, T. D.</div>
+          <div class="ref-title">The physiological regulation of pacing strategy during exercise</div>
+          <div class="ref-journal">
+            <span class="ref-journal-name">British Journal of Sports Medicine</span>
+            <span class="ref-journal-detail">v. 43, n. 6, p. 1&ndash;8</span>
+            <span class="ref-badge badge-journal"><i class="fa-solid fa-circle-dot"></i> 2009</span>
+          </div>
+          <a class="ref-link" href="https://pubmed.ncbi.nlm.nih.gov/19224909/" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            PubMed
+          </a>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="ref-card">
+        <div class="ref-number"><span>06</span></div>
+        <div class="ref-body">
+          <div class="ref-authors">World Athletics</div>
+          <div class="ref-title">Official Results Book: Olympic Games Paris 2024 &mdash; Marathon Women</div>
+          <div class="ref-journal">
+            <span class="ref-journal-name">World Athletics</span>
+            <span class="ref-journal-detail">Monaco</span>
+            <span class="ref-badge badge-official"><i class="fa-solid fa-medal"></i> Oficial 2024</span>
+          </div>
+          <a class="ref-link" href="https://worldathletics.org" target="_blank" rel="noopener">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            worldathletics.org
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-left">
+        <div class="footer-name">Pedro Moreira Nascimento</div>
+        <div class="footer-sub">Educação Física &mdash; TCC 2024</div>
+      </div>
+      <div class="footer-badge">
+        <i class="fa-solid fa-person-running"></i>
+        Maratona Olímpica Paris 2024
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
